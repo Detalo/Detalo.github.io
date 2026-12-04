@@ -54,9 +54,9 @@
   // Reads og:image from a project page on this same domain; anything off-domain is ignored.
   function ownPicture(site, img) {
     fetch(site).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
-      var doc = new DOMParser().parseFromString(html, 'text/html');
-      var meta = doc.querySelector('meta[property="og:image"]');
-      var src = meta && safeUrl(new URL(meta.getAttribute('content'), site).href);
+      // shortcut: a regex instead of DOMParser, which would trip this page's CSP on the other page's inline styles
+      var m = /<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i.exec(html);
+      var src = m && safeUrl(new URL(m[1], site).href);
       if (src && new URL(src).hostname === location.hostname) img.src = src;
     }).catch(function () { /* keep GitHub's card */ });
   }
