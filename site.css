@@ -45,7 +45,7 @@ p { margin: 0; }
 /* Hero: the name, set as large as the page allows */
 .hero { padding: clamp(64px, 9vw, 140px) var(--margin) 0; }
 .who { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 40px); }
-.avatar { width: clamp(52px, 5.5vw, 88px); height: auto; aspect-ratio: 1; border-radius: 50%; background: var(--surface-2); flex: none; }
+.avatar { width: clamp(52px, 5.5vw, 88px); height: auto; aspect-ratio: 1; border-radius: 24%; background: var(--surface-2); flex: none; }
 .hero h1 { font-size: var(--step-hero); line-height: 0.82; letter-spacing: -0.05em; text-transform: uppercase; white-space: nowrap; }
 .hero .lead { margin-top: clamp(28px, 3vw, 48px); max-width: 36ch; font-size: var(--step-lead); line-height: 1.4; }
 .hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 32px; }
