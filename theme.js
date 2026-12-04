@@ -1,6 +1,6 @@
 // Light or dark. Loaded in <head> without defer, so a saved choice is on <html>
 // before the first paint - the page never flashes light before turning dark.
-// The light look stays the default; the choice is kept in this browser only.
+// Dark is the default; a visitor who picks light keeps it (in this browser only).
 (function () {
   'use strict';
   var KEY = 'detalo-theme';
@@ -8,7 +8,7 @@
   var BAR = { light: '#dddbda', dark: '#1c1b1a' }; // the browser bar follows the page ground
 
   function saved() {
-    try { return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+    try { return localStorage.getItem(KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; }
   }
 
   function apply(theme) {
