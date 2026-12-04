@@ -99,8 +99,15 @@
 
       // GitHub's own preview card for the repository (or the custom one set in its settings);
       // a project site on this domain gets its own preview picture instead.
+      // The first path part is only a cache key: with a fixed one, GitHub keeps serving the card it
+      // made the first time, old description and all. The time of the last change makes a new one.
       var img = ref('img');
-      img.src = 'https://opengraph.githubassets.com/1/' + encodeURIComponent(USER) + '/' + encodeURIComponent(r.name);
+      var card = function (k) { return 'https://opengraph.githubassets.com/' + k + '/' + encodeURIComponent(USER) + '/' + encodeURIComponent(r.name); };
+      var key = String(Date.parse(r.updated_at || r.pushed_at || '') || 1);
+      // A fresh card has to be made first, and GitHub sometimes refuses that (429) -
+      // then the card it already has is better than a broken picture.
+      if (key !== '1') img.addEventListener('error', function () { img.src = card(1); }, { once: true });
+      img.src = card(key);
       if (site && new URL(site).hostname === location.hostname) ownPicture(site, img);
       ref('picLink').href = site || repoUrl || '#';
 
